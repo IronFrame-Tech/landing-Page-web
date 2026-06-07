@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iron Frame — Desenvolvimento Web Profissional</title>
+  <meta name="description" content="Criamos sites profissionais, landing pages e sistemas web para pequenas empresas. Processo de engenharia, suporte contínuo e sem desaparecer depois da entrega." />
+  <meta property="og:title" content="Iron Frame — Desenvolvimento Web Profissional" />
+  <meta property="og:description" content="Criamos sites profissionais, landing pages e sistemas web para pequenas empresas. Processo de engenharia, suporte contínuo e sem desaparecer depois da entrega." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:image" content="https://ironframe.com.br/og-devweb.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23080f1e'/><text x='16' y='23' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='17' fill='%2360a5fa'>IF</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background-color: #080f1e;
+      color: #e2e8f0;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    .font-display { font-family: 'Syne', sans-serif; }
+    .text-gradient {
+      background: linear-gradient(135deg, #60a5fa, #a5b4fc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(59,130,246,0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59,130,246,0.1) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 40px rgba(59,130,246,0.1);
+    }
+    .wa-float-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(22, 163, 74, 0.5);
+    }
+    .wa-float-btn { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .pulse-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      animation: pulse-anim 2s infinite;
+    }
+    @keyframes pulse-anim {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+    .step-connector {
+      position: absolute;
+      top: 36px;
+      left: calc(50% + 36px);
+      right: calc(-50% + 36px);
+      height: 1px;
+      background: linear-gradient(90deg, rgba(59,130,246,0.4), rgba(59,130,246,0.1));
+    }
+    .featured-card {
+      transform: scale(1.05);
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 768px) {
+      .featured-card { transform: none; }
+    }
+    .browser-bar-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+<a
+  href="#"
+  class="wa-link wa-float-btn fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold px-4 py-3 rounded-full shadow-lg"
+  data-msg="Olá! Vim pelo site da Iron Frame e gostaria de saber mais sobre os serviços de desenvolvimento web."
+  aria-label="Falar no WhatsApp"
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+  </svg>
+  <span class="hidden sm:inline">Falar no WhatsApp</span>
+</a>
+
+<!-- ===== HEADER ===== -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#inicio" class="flex items-center gap-2 font-display text-xl font-bold tracking-tight">
+        <span class="text-white">IRON</span><span style="color:#60a5fa">FRAME</span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">dev-web</span>
+      </a>
+      <!-- Nav (desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
+        <a href="#diferenciais" class="hover:text-white transition-colors">Diferenciais</a>
+        <a href="#como-funciona" class="hover:text-white transition-colors">Como funciona</a>
+        <a href="#precos" class="hover:text-white transition-colors">Preços</a>
+      </nav>
+      <!-- CTA + Hamburger -->
+      <div class="flex items-center gap-2">
+        <a
+          href="#"
+          class="wa-link hidden md:flex items-center gap-2 bg-green-700 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
+          data-msg="Olá! Vim pelo site da Iron Frame e gostaria de saber mais sobre os serviços de desenvolvimento web."
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+          </svg>
+          Falar agora
+        </a>
+        <button id="menu-btn" class="md:hidden flex items-center justify-center w-9 h-9 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors" aria-label="Abrir menu">
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden" style="background:rgba(8,15,30,0.97);border-top:1px solid rgba(255,255,255,0.06);">
+    <div class="px-4 py-3 space-y-1">
+      <a href="#servicos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition-colors">Serviços</a>
+      <a href="#diferenciais" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition-colors">Diferenciais</a>
+      <a href="#como-funciona" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition-colors">Como funciona</a>
+      <a href="#precos" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 font-medium transition-colors">Preços</a>
+      <div class="pt-2">
+        <a href="#" class="wa-link mobile-nav-link flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold px-4 py-3 rounded-xl transition-colors text-sm w-full" data-msg="Olá! Vim pelo site da Iron Frame e gostaria de saber mais sobre os serviços de desenvolvimento web.">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/></svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="inicio" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+  <!-- Background effects -->
+  <div class="absolute inset-0 grid-bg opacity-20"></div>
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute top-1/4 right-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[80px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-[#080f1e] to-transparent pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 w-full">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Left content -->
+      <div>
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 bg-blue-950/50 border border-blue-500/20 text-blue-300 text-sm font-medium px-4 py-2 rounded-full mb-8">
+          <span class="pulse-dot"></span>
+          Desenvolvimento Web Profissional
+        </div>
+
+        <!-- H1 -->
+        <h1 class="text-white mb-6" style="font-weight:800; font-size: clamp(2.2rem, 3.8vw, 3.4rem);">
+          Seu negócio merece<br>
+          <span class="text-gradient">presença digital</span> de verdade
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-slate-400 text-lg leading-relaxed mb-10 max-w-xl">
+          Criamos sites profissionais, landing pages e sistemas web para pequenas empresas. Com processo de engenharia, suporte contínuo e sem desaparecer depois da entrega.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 mb-12">
+          <a
+            href="#"
+            class="wa-link flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold px-6 py-4 rounded-xl transition-colors text-base"
+            data-msg="Olá! Vim pelo site da Iron Frame e gostaria de saber mais sobre os serviços de desenvolvimento web."
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+            </svg>
+            Falar no WhatsApp
+          </a>
+          <a href="#servicos" class="flex items-center justify-center gap-1 border border-white/10 hover:border-white/20 text-slate-300 hover:text-white font-semibold px-6 py-4 rounded-xl transition-colors text-base">
+            Ver nossos serviços →
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-8 border-t border-white/5">
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white mb-1">&lt; 2h</div>
+            <div class="text-slate-500 text-xs sm:text-sm">Resposta em dias úteis</div>
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white mb-1">7 dias</div>
+            <div class="text-slate-500 text-xs sm:text-sm">Entrega de landing pages</div>
+          </div>
+          <div>
+            <div class="font-display text-xl sm:text-2xl font-bold text-white mb-1">100%</div>
+            <div class="text-slate-500 text-xs sm:text-sm">Código é seu para sempre</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: pills (desktop only) -->
+      <div class="hidden lg:flex flex-col gap-4">
+        <div class="bg-[#0d1a2e] border border-white/5 rounded-2xl p-5 flex items-start gap-4 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-green-600/15 border border-green-500/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-white mb-1">Comprometimento total</div>
+            <div class="text-slate-400 text-sm">Não desaparecemos depois da entrega</div>
+          </div>
+        </div>
+        <div class="bg-[#0d1a2e] border border-white/5 rounded-2xl p-5 flex items-start gap-4 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-blue-600/15 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="zap" class="w-5 h-5 text-blue-400"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-white mb-1">Alta performance</div>
+            <div class="text-slate-400 text-sm">PageSpeed 90+ garantido</div>
+          </div>
+        </div>
+        <div class="bg-[#0d1a2e] border border-white/5 rounded-2xl p-5 flex items-start gap-4 card-hover">
+          <div class="w-10 h-10 rounded-xl bg-purple-600/15 border border-purple-500/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="shield" class="w-5 h-5 text-purple-400"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-white mb-1">Suporte contínuo</div>
+            <div class="text-slate-400 text-sm">Sempre disponível quando precisar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEMA / SOLUÇÃO ===== -->
+<section id="problema" class="py-24" style="background:#080f1e;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Label -->
+    <div class="flex flex-col items-center text-center mb-14">
+      <span class="inline-block bg-blue-950/50 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">O problema</span>
+      <h2 class="text-white text-3xl lg:text-4xl mb-4">Tecnologia não deveria ser um obstáculo<br>para o seu negócio</h2>
+      <p class="text-slate-400 max-w-xl">Sabemos que gerenciar um site pode ser frustrante, caro e confuso. Por isso existimos.</p>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid md:grid-cols-2 gap-6 mb-10">
+      <!-- Problem card -->
+      <div class="bg-red-950/5 border border-red-500/10 rounded-2xl p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-red-600/20 flex items-center justify-center">
+            <i data-lucide="x" class="w-4 h-4 text-red-400"></i>
+          </div>
+          <h3 class="text-white font-semibold text-lg">A realidade de muitos negócios</h3>
+        </div>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+            Contratar uma agência grande é caro demais e impessoal
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+            Freelancers somem depois de entregar o projeto
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+            Você não tem garantia de suporte quando algo dá errado
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+            Não tem tempo para aprender a mexer em sistemas
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="x" class="w-4 h-4 text-red-500 mt-0.5 flex-shrink-0"></i>
+            Seu site parece desatualizado e afasta clientes
+          </li>
+        </ul>
+      </div>
+
+      <!-- Solution card -->
+      <div class="bg-blue-950/5 border border-blue-500/20 rounded-2xl p-8" style="box-shadow: 0 0 40px rgba(59,130,246,0.05);">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-8 h-8 rounded-lg bg-blue-600/20 flex items-center justify-center">
+            <i data-lucide="check" class="w-4 h-4 text-blue-400"></i>
+          </div>
+          <h3 class="text-white font-semibold text-lg">Como a Iron Frame resolve isso</h3>
+        </div>
+        <ul class="space-y-3">
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>
+            Preços justos com nível de qualidade profissional e processo real
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>
+            Um responsável fixo: sempre alguém disponível para o seu projeto
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>
+            Monitoramento, manutenção e suporte inclusos todo mês
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>
+            Você não precisa saber nada de tecnologia — cuidamos de tudo
+          </li>
+          <li class="flex items-start gap-3 text-slate-400 text-sm">
+            <i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>
+            Sites modernos, rápidos e pensados para converter visitantes
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Positioning phrase -->
+    <p class="text-center text-white text-lg font-semibold">
+      "Tecnologia séria para <span class="text-gradient font-bold">negócios sérios.</span>"
+    </p>
+  </div>
+</section>
+
+<!-- ===== SERVIÇOS ===== -->
+<section id="servicos" class="py-24" style="background:#050d1a;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="flex flex-col items-center text-center mb-16">
+      <span class="inline-block bg-blue-950/50 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">Serviços</span>
+      <h2 class="text-white text-3xl lg:text-4xl mb-4">O que entregamos em cada projeto</h2>
+      <p class="text-slate-400 max-w-xl">Não vendemos horas. Entregamos produtos completos — com processo definido, prazo claro e suporte incluso.</p>
+    </div>
+
+    <!-- ---- BLOCO 1: Site Institucional ---- -->
+    <div id="institucional" class="mb-16">
+      <div class="bg-[#0d1a2e] border border-blue-500/20 rounded-2xl p-6 lg:p-10">
+        <!-- Service header -->
+        <div class="flex flex-wrap items-start gap-4 mb-8">
+          <div class="w-14 h-14 rounded-xl bg-blue-600/15 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="layout" class="w-7 h-7 text-blue-400"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="bg-blue-600/20 text-blue-400 text-xs font-semibold px-2 py-0.5 rounded-full">Mais popular</span>
+            </div>
+            <h3 class="text-white text-2xl font-bold">Site Institucional</h3>
+            <p class="text-blue-400 text-sm font-medium mt-0.5">A vitrine digital completa da sua empresa</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+          <!-- Left: mockup + description -->
+          <div>
+            <!-- Browser Mockup -->
+            <div class="rounded-xl border border-white/10 overflow-hidden mb-6" style="background:#0a1628;">
+              <div style="background:#112240; padding:10px 16px; display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div class="browser-bar-dot" style="background:#ef4444;"></div>
+                <div class="browser-bar-dot" style="background:#f59e0b;"></div>
+                <div class="browser-bar-dot" style="background:#22c55e;"></div>
+                <div class="flex-1 ml-2 bg-white/5 rounded px-3 py-1 text-xs text-slate-500 font-mono">seusite.com.br</div>
+              </div>
+              <div style="padding:16px;">
+                <!-- Navbar -->
+                <div class="flex items-center gap-3 mb-4 pb-3 border-b border-white/5">
+                  <div class="h-3 w-16 bg-blue-500/30 rounded"></div>
+                  <div class="flex gap-2 ml-auto">
+                    <div class="h-2 w-8 bg-white/10 rounded"></div>
+                    <div class="h-2 w-8 bg-white/10 rounded"></div>
+                    <div class="h-2 w-8 bg-white/10 rounded"></div>
+                    <div class="h-2 w-8 bg-white/10 rounded"></div>
+                  </div>
+                </div>
+                <!-- Hero block -->
+                <div class="rounded-lg mb-4 p-4" style="background:rgba(59,130,246,0.1);">
+                  <div class="h-4 w-3/4 bg-white/20 rounded mb-2"></div>
+                  <div class="h-3 w-1/2 bg-white/10 rounded mb-4"></div>
+                  <div class="flex gap-2">
+                    <div class="h-6 w-20 bg-blue-500/60 rounded"></div>
+                    <div class="h-6 w-16 bg-white/10 rounded"></div>
+                  </div>
+                </div>
+                <!-- 3-col features -->
+                <div class="grid grid-cols-3 gap-2 mb-4">
+                  <div class="bg-white/5 rounded p-2">
+                    <div class="h-3 w-3 bg-blue-400/50 rounded mb-1"></div>
+                    <div class="h-2 w-full bg-white/10 rounded mb-1"></div>
+                    <div class="h-2 w-4/5 bg-white/5 rounded"></div>
+                  </div>
+                  <div class="bg-white/5 rounded p-2">
+                    <div class="h-3 w-3 bg-blue-400/50 rounded mb-1"></div>
+                    <div class="h-2 w-full bg-white/10 rounded mb-1"></div>
+                    <div class="h-2 w-4/5 bg-white/5 rounded"></div>
+                  </div>
+                  <div class="bg-white/5 rounded p-2">
+                    <div class="h-3 w-3 bg-blue-400/50 rounded mb-1"></div>
+                    <div class="h-2 w-full bg-white/10 rounded mb-1"></div>
+                    <div class="h-2 w-4/5 bg-white/5 rounded"></div>
+                  </div>
+                </div>
+                <!-- Contact row -->
+                <div class="flex items-center gap-2 bg-white/5 rounded p-2">
+                  <div class="h-4 w-4 bg-green-500/40 rounded-sm flex-shrink-0"></div>
+                  <div class="flex-1">
+                    <div class="h-2 w-2/3 bg-white/10 rounded mb-1"></div>
+                    <div class="h-2 w-1/2 bg-white/5 rounded"></div>
+                  </div>
+                  <div class="h-5 w-12 bg-green-500/40 rounded"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Um site institucional bem feito transmite credibilidade antes mesmo de o cliente ligar. Construímos cada página com propósito: apresentar quem você é, o que faz e por que o cliente deve escolher você.
+            </p>
+            <div class="bg-blue-950/20 border border-blue-500/15 rounded-xl p-4 text-sm">
+              <div class="font-semibold text-white mb-1">O que você recebe</div>
+              <p class="text-slate-400 text-xs mb-2">Ao final, você recebe um site pronto para publicar, com todas as ferramentas integradas e documentação de acesso.</p>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="text-blue-400 font-semibold">⏱ 7 a 14 dias úteis</span>
+                <span class="text-slate-300 font-semibold">A partir de R$ 1.500 + R$ 149/mês</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: deliverables + CTA -->
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">O que está incluso</div>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="layout" class="w-4 h-4 text-blue-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Até 6 páginas</div>
+                <div class="text-slate-500 text-xs">Início, Sobre, Serviços, Portfólio, Contato + 1 personalizada</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="search" class="w-4 h-4 text-blue-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">SEO on-page</div>
+                <div class="text-slate-500 text-xs">Títulos, metatags, velocidade e estrutura para o Google indexar</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="message-square" class="w-4 h-4 text-blue-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Formulário de contato</div>
+                <div class="text-slate-500 text-xs">Integrado ao seu e-mail e botão de WhatsApp fixo</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="bar-chart-2" class="w-4 h-4 text-blue-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Analytics + Maps</div>
+                <div class="text-slate-500 text-xs">Google Analytics configurado e mapa do seu endereço</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="file-text" class="w-4 h-4 text-blue-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Design responsivo</div>
+                <div class="text-slate-500 text-xs">Layout perfeito no celular, tablet e desktop</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-blue-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Auxílio na hospedagem</div>
+                <div class="text-slate-500 text-xs">Orientação na contratação do domínio e hospedagem — que ficam no seu nome</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Ideal para</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Clínicas e consultórios</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Escritórios de advocacia</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Construtoras e imobiliárias</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Salões e estúdios</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Restaurantes e lojas</span>
+              </div>
+            </div>
+
+            <a
+              href="#"
+              class="wa-link flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold px-5 py-3 rounded-xl transition-colors w-full"
+              data-msg="Olá! Tenho interesse no serviço de Site Institucional da Iron Frame."
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+              </svg>
+              Solicitar proposta
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/5 my-12"></div>
+
+    <!-- ---- BLOCO 2: Landing Page ---- -->
+    <div id="landing" class="mb-16">
+      <div class="bg-[#0d1a2e] border border-green-500/20 rounded-2xl p-6 lg:p-10">
+        <div class="flex flex-wrap items-start gap-4 mb-8">
+          <div class="w-14 h-14 rounded-xl bg-green-600/15 border border-green-500/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="trending-up" class="w-7 h-7 text-green-400"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="bg-green-600/20 text-green-400 text-xs font-semibold px-2 py-0.5 rounded-full">Alta conversão</span>
+            </div>
+            <h3 class="text-white text-2xl font-bold">Landing Page</h3>
+            <p class="text-green-400 text-sm font-medium mt-0.5">Uma página com um único objetivo: converter</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div>
+            <!-- Browser Mockup Landing -->
+            <div class="rounded-xl border border-white/10 overflow-hidden mb-6" style="background:#0a1628;">
+              <div style="background:#112240; padding:10px 16px; display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div class="browser-bar-dot" style="background:#ef4444;"></div>
+                <div class="browser-bar-dot" style="background:#f59e0b;"></div>
+                <div class="browser-bar-dot" style="background:#22c55e;"></div>
+                <div class="flex-1 ml-2 bg-white/5 rounded px-3 py-1 text-xs text-slate-500 font-mono">oferta.seusite.com.br</div>
+              </div>
+              <div style="padding:16px;">
+                <!-- Big hero -->
+                <div class="rounded-lg mb-4 p-4 text-center" style="background:linear-gradient(135deg, rgba(22,101,52,0.3), rgba(20,83,45,0.2));">
+                  <div class="h-5 w-3/4 bg-white/20 rounded mx-auto mb-2"></div>
+                  <div class="h-3 w-2/3 bg-white/10 rounded mx-auto mb-4"></div>
+                  <div class="h-8 w-40 bg-green-600/60 rounded-full mx-auto"></div>
+                </div>
+                <!-- Social proof pills -->
+                <div class="flex gap-2 justify-center mb-4">
+                  <div class="h-5 w-20 bg-white/5 border border-white/10 rounded-full"></div>
+                  <div class="h-5 w-24 bg-white/5 border border-white/10 rounded-full"></div>
+                  <div class="h-5 w-18 bg-white/5 border border-white/10 rounded-full"></div>
+                </div>
+                <!-- Bullets -->
+                <div class="space-y-2 mb-4">
+                  <div class="flex items-center gap-2"><div class="w-2 h-2 bg-green-500 rounded-full flex-shrink-0"></div><div class="h-2 flex-1 bg-white/10 rounded"></div></div>
+                  <div class="flex items-center gap-2"><div class="w-2 h-2 bg-green-500 rounded-full flex-shrink-0"></div><div class="h-2 flex-1 bg-white/10 rounded"></div></div>
+                  <div class="flex items-center gap-2"><div class="w-2 h-2 bg-green-500 rounded-full flex-shrink-0"></div><div class="h-2 flex-1 bg-white/10 rounded"></div></div>
+                </div>
+                <!-- Form -->
+                <div class="bg-white/5 rounded-lg p-3">
+                  <div class="h-6 bg-white/10 rounded mb-2"></div>
+                  <div class="h-6 bg-white/10 rounded mb-2"></div>
+                  <div class="h-8 bg-green-600/50 rounded"></div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Cada elemento é pensado para conduzir o visitante a uma ação — preencher um formulário, ligar, comprar. Texto persuasivo, velocidade máxima e integração direta com suas campanhas de anúncio.
+            </p>
+            <div class="bg-green-950/20 border border-green-500/15 rounded-xl p-4 text-sm">
+              <div class="font-semibold text-white mb-1">O que você recebe</div>
+              <p class="text-slate-400 text-xs mb-2">Você recebe uma página publicada, conectada ao seu pixel de anúncio e com formulário ativo.</p>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="text-green-400 font-semibold">⏱ 3 a 7 dias úteis</span>
+                <span class="text-slate-300 font-semibold">A partir de R$ 900 + R$ 99/mês</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">O que está incluso</div>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-green-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Copy estratégico</div>
+                <div class="text-slate-500 text-xs">Texto persuasivo escrito para converter</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="trending-up" class="w-4 h-4 text-green-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Integração com anúncios</div>
+                <div class="text-slate-500 text-xs">Pixel do Facebook e tag do Google Ads configurados</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="gauge" class="w-4 h-4 text-green-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">PageSpeed 90+</div>
+                <div class="text-slate-500 text-xs">Carregamento rápido mesmo em conexões lentas</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="mail" class="w-4 h-4 text-green-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Captura de leads</div>
+                <div class="text-slate-500 text-xs">Formulário integrado a e-mail ou WhatsApp</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="bar-chart-2" class="w-4 h-4 text-green-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Google Analytics</div>
+                <div class="text-slate-500 text-xs">Configurado e integrado para acompanhar conversões</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="file-text" class="w-4 h-4 text-green-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Página de obrigado</div>
+                <div class="text-slate-500 text-xs">Confirmação de envio com próximo passo para o lead</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Ideal para</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Campanhas no Google e Instagram</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Lançamentos de produto</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Coaches e consultores</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Profissionais autônomos</span>
+              </div>
+            </div>
+
+            <a
+              href="#"
+              class="wa-link flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold px-5 py-3 rounded-xl transition-colors w-full"
+              data-msg="Olá! Tenho interesse no serviço de Landing Page da Iron Frame."
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+              </svg>
+              Solicitar proposta
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/5 my-12"></div>
+
+    <!-- ---- BLOCO 3: Sistema Web ---- -->
+    <div id="sistemas">
+      <div class="bg-[#0d1a2e] border border-purple-500/20 rounded-2xl p-6 lg:p-10">
+        <div class="flex flex-wrap items-start gap-4 mb-8">
+          <div class="w-14 h-14 rounded-xl bg-purple-600/15 border border-purple-500/20 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="monitor" class="w-7 h-7 text-purple-400"></i>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center gap-3 mb-1">
+              <span class="bg-purple-600/20 text-purple-400 text-xs font-semibold px-2 py-0.5 rounded-full">Sob medida</span>
+            </div>
+            <h3 class="text-white text-2xl font-bold">Sistema Web</h3>
+            <p class="text-purple-400 text-sm font-medium mt-0.5">Digitaliza processos que hoje vivem em planilha</p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-10">
+          <div>
+            <!-- Browser Mockup Sistema -->
+            <div class="rounded-xl border border-white/10 overflow-hidden mb-6" style="background:#0a1628;">
+              <div style="background:#112240; padding:10px 16px; display:flex; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.05);">
+                <div class="browser-bar-dot" style="background:#ef4444;"></div>
+                <div class="browser-bar-dot" style="background:#f59e0b;"></div>
+                <div class="browser-bar-dot" style="background:#22c55e;"></div>
+                <div class="flex-1 ml-2 bg-white/5 rounded px-3 py-1 text-xs text-slate-500 font-mono">sistema.seuapp.com.br</div>
+              </div>
+              <div style="padding:0; display:flex;">
+                <!-- Sidebar -->
+                <div style="width:40px; background:rgba(255,255,255,0.02); border-right:1px solid rgba(255,255,255,0.05); padding:8px 6px; display:flex; flex-direction:column; gap:6px;">
+                  <div class="h-6 w-6 rounded-md" style="background:rgba(168,85,247,0.5);"></div>
+                  <div class="h-6 w-6 rounded-md bg-white/5"></div>
+                  <div class="h-6 w-6 rounded-md bg-white/5"></div>
+                  <div class="h-6 w-6 rounded-md bg-white/5"></div>
+                  <div class="h-6 w-6 rounded-md bg-white/5"></div>
+                </div>
+                <!-- Main area -->
+                <div class="flex-1 p-3">
+                  <!-- Stats -->
+                  <div class="grid grid-cols-3 gap-2 mb-3">
+                    <div class="bg-white/5 rounded p-1.5"><div class="h-4 w-6 bg-purple-400/40 rounded mb-1"></div><div class="h-2 w-full bg-white/10 rounded"></div></div>
+                    <div class="bg-white/5 rounded p-1.5"><div class="h-4 w-6 bg-purple-400/40 rounded mb-1"></div><div class="h-2 w-full bg-white/10 rounded"></div></div>
+                    <div class="bg-white/5 rounded p-1.5"><div class="h-4 w-6 bg-purple-400/40 rounded mb-1"></div><div class="h-2 w-full bg-white/10 rounded"></div></div>
+                  </div>
+                  <!-- Table -->
+                  <div class="bg-white/5 rounded overflow-hidden mb-2">
+                    <div class="flex gap-2 px-2 py-1.5 border-b border-white/5">
+                      <div class="h-2 w-16 bg-white/20 rounded"></div>
+                      <div class="h-2 w-12 bg-white/20 rounded"></div>
+                      <div class="h-2 w-10 bg-white/20 rounded ml-auto"></div>
+                    </div>
+                    <div class="flex gap-2 px-2 py-1.5 border-b border-white/5">
+                      <div class="h-2 w-14 bg-white/10 rounded"></div>
+                      <div class="h-2 w-10 bg-white/10 rounded"></div>
+                      <div class="h-2 w-8 bg-purple-400/30 rounded ml-auto"></div>
+                    </div>
+                    <div class="flex gap-2 px-2 py-1.5">
+                      <div class="h-2 w-12 bg-white/10 rounded"></div>
+                      <div class="h-2 w-14 bg-white/10 rounded"></div>
+                      <div class="h-2 w-8 bg-green-400/30 rounded ml-auto"></div>
+                    </div>
+                  </div>
+                  <!-- Mini bar chart -->
+                  <div class="flex items-end gap-1 h-8">
+                    <div class="flex-1 bg-purple-500/30 rounded-t" style="height:40%"></div>
+                    <div class="flex-1 bg-purple-500/30 rounded-t" style="height:70%"></div>
+                    <div class="flex-1 bg-purple-500/50 rounded-t" style="height:100%"></div>
+                    <div class="flex-1 bg-purple-500/30 rounded-t" style="height:60%"></div>
+                    <div class="flex-1 bg-purple-500/30 rounded-t" style="height:80%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">
+              Quando agendas de papel, planilhas e grupos de WhatsApp deixam de dar conta, é hora de um sistema. Desenvolvemos sob medida: do levantamento de requisitos até o treinamento da equipe.
+            </p>
+            <div class="bg-purple-950/20 border border-purple-500/15 rounded-xl p-4 text-sm">
+              <div class="font-semibold text-white mb-1">O que você recebe</div>
+              <p class="text-slate-400 text-xs mb-2">Você recebe um sistema funcional, com documentação, acesso administrativo e treinamento para toda a equipe.</p>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="text-purple-400 font-semibold">⏱ 21 a 45 dias úteis</span>
+                <span class="text-slate-300 font-semibold">Sob consulta + A partir de R$ 249/mês</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">O que está incluso</div>
+            <div class="grid grid-cols-2 gap-3 mb-6">
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="lock" class="w-4 h-4 text-purple-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Login e permissões</div>
+                <div class="text-slate-500 text-xs">Cada usuário acessa apenas o que precisa</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="users" class="w-4 h-4 text-purple-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Cadastro de clientes</div>
+                <div class="text-slate-500 text-xs">Histórico completo de cada cliente ou parceiro</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="calendar-days" class="w-4 h-4 text-purple-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Agendamentos</div>
+                <div class="text-slate-500 text-xs">Módulo de agenda, orçamentos ou fluxo de pedidos</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="pie-chart" class="w-4 h-4 text-purple-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Relatórios e dashboards</div>
+                <div class="text-slate-500 text-xs">Visão gerencial em tempo real</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="download" class="w-4 h-4 text-purple-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Exportação de dados</div>
+                <div class="text-slate-500 text-xs">Gere PDFs e planilhas Excel com um clique</div>
+              </div>
+              <div class="bg-[#080f1e] border border-white/5 rounded-xl p-3">
+                <i data-lucide="plug" class="w-4 h-4 text-purple-400 mb-2"></i>
+                <div class="text-white text-xs font-semibold mb-1">Integrações</div>
+                <div class="text-slate-500 text-xs">WhatsApp API, pagamentos, Google Calendar</div>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Ideal para</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Pet shops e clínicas vet.</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Clínicas de saúde</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Academias e estúdios</span>
+                <span class="bg-white/5 border border-white/5 text-slate-400 text-xs px-3 py-1 rounded-full">Oficinas e prestadores</span>
+              </div>
+            </div>
+
+            <a
+              href="#"
+              class="wa-link flex items-center justify-center gap-2 bg-green-700 hover:bg-green-600 text-white font-semibold px-5 py-3 rounded-xl transition-colors w-full"
+              data-msg="Olá! Tenho interesse no serviço de Sistema Web da Iron Frame."
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+              </svg>
+              Solicitar proposta
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DIFERENCIAIS ===== -->
+<section id="diferenciais" class="py-24" style="background:#080f1e;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center text-center mb-14">
+      <span class="inline-block bg-blue-950/50 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">Por que a Iron Frame</span>
+      <h2 class="text-white text-3xl lg:text-4xl mb-4">O que nos torna diferentes</h2>
+      <p class="text-slate-400 max-w-xl">Tecnologia séria para negócios sérios. Processo estruturado, comunicação direta e compromisso do início ao fim.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-[#0d1a2e]/50 border border-white/5 hover:border-blue-500/20 rounded-2xl p-6 card-hover transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/15 flex items-center justify-center mb-4">
+          <i data-lucide="check-circle" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Continuidade garantida</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Um responsável fixo pelo seu projeto. Sem rotatividade, sem surpresas, sem desaparecer depois da entrega.</p>
+      </div>
+      <div class="bg-[#0d1a2e]/50 border border-white/5 hover:border-blue-500/20 rounded-2xl p-6 card-hover transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/15 flex items-center justify-center mb-4">
+          <i data-lucide="key-round" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Você é dono de tudo</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Domínio, hospedagem e código ficam no seu nome. Se um dia decidir sair, leva tudo sem complicação.</p>
+      </div>
+      <div class="bg-[#0d1a2e]/50 border border-white/5 hover:border-blue-500/20 rounded-2xl p-6 card-hover transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/15 flex items-center justify-center mb-4">
+          <i data-lucide="headphones" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Suporte humano e direto</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Fale com quem criou o seu site. Sem call center, sem tickets sem resposta, sem terceirização de suporte.</p>
+      </div>
+      <div class="bg-[#0d1a2e]/50 border border-white/5 hover:border-blue-500/20 rounded-2xl p-6 card-hover transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/15 flex items-center justify-center mb-4">
+          <i data-lucide="trending-up" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Foco em resultados reais</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Não fazemos apenas sites bonitos. Fazemos sites que geram contatos, leads e vendas mensuráveis.</p>
+      </div>
+      <div class="bg-[#0d1a2e]/50 border border-white/5 hover:border-blue-500/20 rounded-2xl p-6 card-hover transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/15 flex items-center justify-center mb-4">
+          <i data-lucide="shield" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Sem compromisso de longo prazo</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Cancele quando quiser. Sem multas, sem letras miúdas. Só ficamos porque você quer.</p>
+      </div>
+      <div class="bg-[#0d1a2e]/50 border border-white/5 hover:border-blue-500/20 rounded-2xl p-6 card-hover transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/15 flex items-center justify-center mb-4">
+          <i data-lucide="git-branch" class="w-5 h-5 text-blue-400"></i>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Processo estruturado</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Cada projeto passa por briefing, arquitetura, desenvolvimento e testes. Nada improvisado ou entregue pela metade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMO FUNCIONA ===== -->
+<section id="como-funciona" class="py-24" style="background:#050d1a;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center text-center mb-16">
+      <span class="inline-block bg-blue-950/50 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">Como funciona</span>
+      <h2 class="text-white text-3xl lg:text-4xl mb-4">Do primeiro contato ao site no ar</h2>
+      <p class="text-slate-400 max-w-xl">Processo claro e documentado. Você acompanha cada etapa — sem surpresas.</p>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-6 relative">
+      <!-- Connector line -->
+      <div class="hidden md:block absolute top-9 left-[calc(12.5%+18px)] right-[calc(12.5%+18px)] h-px" style="background: linear-gradient(90deg, rgba(59,130,246,0.4), rgba(59,130,246,0.1));"></div>
+
+      <div class="relative text-center">
+        <div class="relative inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-950/40 border border-blue-500/20 mb-5 mx-auto">
+          <i data-lucide="message-square" class="w-7 h-7 text-blue-400"></i>
+          <span class="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white text-xs font-bold rounded-full flex items-center justify-center">1</span>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Conversa inicial</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Você nos conta sobre seu negócio pelo WhatsApp, formulário, ligação ou chamada de vídeo. Escolha o canal que preferir.</p>
+      </div>
+
+      <div class="relative text-center">
+        <div class="relative inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-950/40 border border-blue-500/20 mb-5 mx-auto">
+          <i data-lucide="palette" class="w-7 h-7 text-blue-400"></i>
+          <span class="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white text-xs font-bold rounded-full flex items-center justify-center">2</span>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Proposta e design</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Apresentamos um orçamento claro e começamos o design, com aprovação sua antes de começarmos o desenvolvimento.</p>
+      </div>
+
+      <div class="relative text-center">
+        <div class="relative inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-950/40 border border-blue-500/20 mb-5 mx-auto">
+          <i data-lucide="rocket" class="w-7 h-7 text-blue-400"></i>
+          <span class="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white text-xs font-bold rounded-full flex items-center justify-center">3</span>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Desenvolvimento e entrega</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Desenvolvemos com qualidade e entregamos no prazo. Você aprova e o site vai ao ar.</p>
+      </div>
+
+      <div class="relative text-center">
+        <div class="relative inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-950/40 border border-blue-500/20 mb-5 mx-auto">
+          <i data-lucide="check-circle" class="w-7 h-7 text-blue-400"></i>
+          <span class="absolute -top-2 -right-2 w-6 h-6 bg-blue-600 text-white text-xs font-bold rounded-full flex items-center justify-center">4</span>
+        </div>
+        <h3 class="text-white font-semibold mb-2">Suporte contínuo</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Após o lançamento, cuidamos de tudo: atualizações, segurança, backups e melhorias.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PREÇOS ===== -->
+<section id="precos" class="py-24" style="background:#080f1e;">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col items-center text-center mb-14">
+      <span class="inline-block bg-blue-950/50 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full mb-4">Preços</span>
+      <h2 class="text-white text-3xl lg:text-4xl mb-4">Transparência em cada centavo</h2>
+      <p class="text-slate-400 max-w-xl">Sem surpresas, sem letras miúdas. Você sabe exatamente o que está pagando e o que vai receber.</p>
+    </div>
+
+    <!-- Launch banner -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-2xl border border-amber-500/30 p-5 mb-12" style="background: linear-gradient(135deg, rgba(120,53,15,0.4), rgba(124,45,18,0.2));">
+      <i data-lucide="lock" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
+      <div class="flex-1">
+        <div class="text-amber-300 font-semibold mb-1">Preços de lançamento — condições especiais</div>
+        <p class="text-amber-200/70 text-sm leading-relaxed">Estamos com preços de lançamento enquanto expandimos nossa base de clientes. Quem entrar agora mantém o valor travado para sempre, mesmo quando os preços subirem.</p>
+      </div>
+      <span class="bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap flex-shrink-0">Preço travado</span>
+    </div>
+
+    <!-- Pricing cards -->
+    <div class="grid md:grid-cols-3 gap-6 items-start mb-12">
+
+      <!-- Landing Page -->
+      <div class="bg-[#0d1a2e] border border-white/10 rounded-2xl p-6 card-hover">
+        <div class="mb-4">
+          <span class="bg-green-600/20 text-green-400 text-xs font-semibold px-2 py-0.5 rounded-full">Alta conversão</span>
+        </div>
+        <h3 class="text-white text-xl font-bold mb-1">Landing Page</h3>
+        <p class="text-slate-400 text-sm mb-6">Página focada em converter visitantes em leads ou clientes.</p>
+        <div class="mb-1">
+          <span class="text-green-400 text-3xl font-bold font-display">R$ 900</span>
+          <span class="text-slate-500 text-sm ml-1">setup</span>
+        </div>
+        <div class="text-slate-400 text-sm mb-6">+ <span class="text-white font-semibold">R$ 99/mês</span> manutenção</div>
+
+        <div class="mb-4">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Setup inclui:</div>
+          <ul class="space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-green-400 mt-0.5 flex-shrink-0"></i>Design focado em conversão</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-green-400 mt-0.5 flex-shrink-0"></i>Copywriting estratégico</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-green-400 mt-0.5 flex-shrink-0"></i>Formulário de captura de leads</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-green-400 mt-0.5 flex-shrink-0"></i>Integração com pixel (FB/Google)</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-green-400 mt-0.5 flex-shrink-0"></i>Página de obrigado</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-green-400 mt-0.5 flex-shrink-0"></i>Responsivo mobile/desktop</li>
+          </ul>
+        </div>
+
+        <div class="mb-6">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Manutenção inclui:</div>
+          <ul class="space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Suporte via WhatsApp</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Atualizações de conteúdo</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Ajustes estéticos pontuais</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Gestão da hospedagem (Hostinger)</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>SSL ativo</li>
+          </ul>
+        </div>
+
+        <a href="#" class="wa-link flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-xl transition-colors w-full text-sm"
+           data-msg="Olá! Tenho interesse no serviço de Landing Page da Iron Frame.">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+          </svg>
+          Solicitar proposta
+        </a>
+      </div>
+
+      <!-- Site Institucional (featured) -->
+      <div class="featured-card bg-[#0d1a2e] border-2 border-blue-500/40 rounded-2xl p-6 card-hover relative overflow-hidden">
+        <!-- Ribbon -->
+        <div class="absolute top-4 right-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">⭐ Recomendado</div>
+
+        <div class="mb-4">
+          <span class="bg-blue-600/20 text-blue-400 text-xs font-semibold px-2 py-0.5 rounded-full">Mais popular</span>
+        </div>
+        <h3 class="text-white text-xl font-bold mb-1">Site Institucional</h3>
+        <p class="text-slate-400 text-sm mb-6">Vitrine digital completa com múltiplas páginas e todas as integrações.</p>
+        <div class="mb-1">
+          <span class="text-blue-400 text-3xl font-bold font-display">R$ 1.500</span>
+          <span class="text-slate-500 text-sm ml-1">setup</span>
+        </div>
+        <div class="text-slate-400 text-sm mb-6">+ <span class="text-white font-semibold">R$ 149/mês</span> manutenção</div>
+
+        <div class="mb-4">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Setup inclui:</div>
+          <ul class="space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 flex-shrink-0"></i>Até 6 páginas personalizadas</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 flex-shrink-0"></i>Design exclusivo e responsivo</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 flex-shrink-0"></i>SEO on-page completo</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 flex-shrink-0"></i>Formulário de contato</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 flex-shrink-0"></i>Botão de WhatsApp</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 flex-shrink-0"></i>Google Analytics + Maps</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-blue-400 mt-0.5 flex-shrink-0"></i>Auxílio na hospedagem e domínio</li>
+          </ul>
+        </div>
+
+        <div class="mb-6">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Manutenção inclui:</div>
+          <ul class="space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Suporte prioritário via WhatsApp</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Atualizações de conteúdo</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Ajustes estéticos e de layout</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Correção de problemas e bugs</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Gestão da hospedagem (Hostinger)</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>SSL ativo e segurança</li>
+          </ul>
+        </div>
+
+        <a href="#" class="wa-link flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-3 rounded-xl transition-colors w-full text-sm"
+           data-msg="Olá! Tenho interesse no serviço de Site Institucional da Iron Frame.">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+          </svg>
+          Solicitar proposta
+        </a>
+      </div>
+
+      <!-- Sistema Web -->
+      <div class="bg-[#0d1a2e] border border-white/10 rounded-2xl p-6 card-hover">
+        <div class="mb-4">
+          <span class="bg-purple-600/20 text-purple-400 text-xs font-semibold px-2 py-0.5 rounded-full">Personalizado</span>
+        </div>
+        <h3 class="text-white text-xl font-bold mb-1">Sistema Web</h3>
+        <p class="text-slate-400 text-sm mb-6">Solução sob medida para digitalizar processos do seu negócio.</p>
+        <div class="mb-1">
+          <span class="text-purple-400 text-3xl font-bold font-display">Sob consulta</span>
+        </div>
+        <div class="text-slate-400 text-sm mb-6">+ <span class="text-white font-semibold">A partir de R$ 249/mês</span></div>
+
+        <div class="mb-4">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Setup inclui:</div>
+          <ul class="space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 flex-shrink-0"></i>Levantamento de requisitos</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 flex-shrink-0"></i>Arquitetura de solução</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 flex-shrink-0"></i>Design do sistema e UX</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 flex-shrink-0"></i>Desenvolvimento sob medida</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 flex-shrink-0"></i>Testes e QA</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 flex-shrink-0"></i>Treinamento da equipe</li>
+            <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-3.5 h-3.5 text-purple-400 mt-0.5 flex-shrink-0"></i>Documentação do sistema</li>
+          </ul>
+        </div>
+
+        <div class="mb-6">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-2">Manutenção inclui:</div>
+          <ul class="space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Gestão da hospedagem</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Monitoramento de disponibilidade</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Backup diário</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Correção de bugs</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Melhorias pontuais acordadas</li>
+            <li class="flex items-start gap-2 text-sm text-slate-400"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-500 mt-0.5 flex-shrink-0"></i>Suporte técnico prioritário</li>
+          </ul>
+        </div>
+
+        <a href="#" class="wa-link flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-5 py-3 rounded-xl transition-colors w-full text-sm"
+           data-msg="Olá! Tenho interesse no serviço de Sistema Web da Iron Frame.">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+          </svg>
+          Solicitar proposta
+        </a>
+      </div>
+    </div>
+
+    <!-- Maintenance box -->
+    <div class="bg-[#0d1a2e] border border-white/5 rounded-2xl p-8 mb-6">
+      <div class="grid md:grid-cols-2 gap-8 items-start">
+        <div>
+          <h3 class="text-white font-semibold text-lg mb-3">O que está incluso na manutenção?</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">A mensalidade não é apenas hospedagem. É a garantia de que seu site vai continuar funcionando, seguro, atualizado e gerando resultados — sem que você precise se preocupar com nada.</p>
+        </div>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>Suporte via WhatsApp para problemas e dúvidas</li>
+          <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>Atualizações de conteúdo (textos, imagens, preços, horários)</li>
+          <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>Ajustes estéticos e de layout</li>
+          <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>Correção de problemas e bugs</li>
+          <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>Gestão da hospedagem na Hostinger</li>
+          <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>Certificado SSL ativo</li>
+          <li class="flex items-start gap-2 text-sm text-slate-300"><i data-lucide="check" class="w-4 h-4 text-blue-400 mt-0.5 flex-shrink-0"></i>Atualizações de segurança</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Ownership box -->
+    <div class="flex items-start gap-4 rounded-2xl border p-6" style="background:rgba(30,58,138,0.2); border-color:rgba(59,130,246,0.15);">
+      <div class="w-8 h-8 rounded-lg bg-blue-600/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+        <i data-lucide="check-circle" class="w-4 h-4 text-blue-400"></i>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-1">Você é dono de tudo — domínio, hospedagem e código</div>
+        <p class="text-slate-400 text-sm leading-relaxed">O domínio e a hospedagem ficam registrados no seu nome e você paga diretamente ao provedor (Hostinger). A Iron Frame entra como administradora técnica — cuida de tudo, mas a propriedade é sempre sua. Se um dia decidir sair, entregamos todos os acessos sem complicação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA FINAL ===== -->
+<section class="py-24 relative overflow-hidden" style="background:#050d1a;">
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+  <div class="relative max-w-3xl mx-auto px-4 sm:px-6 text-center">
+    <!-- Badge -->
+    <div class="inline-flex items-center gap-2 bg-green-950/50 border border-green-500/20 text-green-300 text-sm px-4 py-2 rounded-full mb-8">
+      <span class="pulse-dot"></span>
+      Atendimento disponível
+    </div>
+    <h2 class="text-white text-3xl lg:text-5xl mb-6" style="font-weight:800;">
+      Pronto para ter um site <span class="text-gradient">que trabalha</span> por você?
+    </h2>
+    <p class="text-slate-400 text-lg mb-10">Fale conosco hoje e receba uma proposta personalizada sem compromisso.</p>
+    <a
+      href="#"
+      class="wa-link inline-flex items-center gap-3 bg-green-700 hover:bg-green-600 text-white font-bold px-8 py-5 rounded-2xl transition-colors text-lg mb-6"
+      data-msg="Olá! Vim pelo site da Iron Frame e gostaria de saber mais sobre os serviços de desenvolvimento web."
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+      </svg>
+      Falar no WhatsApp agora
+    </a>
+    <p class="text-slate-500 text-sm">Sem compromisso. Proposta gratuita. Resposta rápida.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="border-t py-10" style="background:#050d1a; border-color:rgba(255,255,255,0.05);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+      <!-- Left -->
+      <div>
+        <div class="flex items-center gap-2 font-display text-xl font-bold mb-2">
+          <span class="text-white">IRON</span><span style="color:#60a5fa">FRAME</span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">dev-web</span>
+        </div>
+        <p class="text-slate-500 text-sm mb-3">Tecnologia séria para negócios sérios.</p>
+        <a
+          href="#"
+          class="wa-link inline-flex items-center gap-2 text-green-400 hover:text-green-300 text-sm font-medium transition-colors"
+          data-msg="Olá! Vim pelo site da Iron Frame e gostaria de saber mais sobre os serviços de desenvolvimento web."
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.118 1.524 5.847L0 24l6.302-1.505A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.894c-1.86 0-3.601-.507-5.092-1.387l-.363-.216-3.742.893.943-3.648-.237-.374A9.855 9.855 0 012.106 12C2.106 6.561 6.561 2.106 12 2.106S21.894 6.561 21.894 12 17.439 21.894 12 21.894z"/>
+          </svg>
+          Falar no WhatsApp
+        </a>
+      </div>
+      <!-- Right -->
+      <a href="https://ironframe.com.br" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white text-sm font-medium transition-colors">Ver site completo →</a>
+    </div>
+    <div class="border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-600 text-xs" style="border-color:rgba(255,255,255,0.05);">
+      <span>© 2026 Iron Frame. Todos os direitos reservados.</span>
+      <span>Feito com precisão por Iron Frame</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mount WhatsApp hrefs
+  const WA = '5561999936690';
+  document.querySelectorAll('.wa-link').forEach(function(el) {
+    var msg = el.dataset.msg || '';
+    el.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    el.target = '_blank';
+    el.rel = 'noopener noreferrer';
+  });
+
+  // Header scroll effect
+  var header = document.getElementById('site-header');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 20) {
+      header.style.backgroundColor = 'rgba(8,15,30,0.9)';
+      header.style.backdropFilter = 'blur(12px)';
+      header.style.borderBottom = '1px solid rgba(255,255,255,0.06)';
+    } else {
+      header.style.backgroundColor = '';
+      header.style.backdropFilter = '';
+      header.style.borderBottom = '';
+    }
+  }, { passive: true });
+
+  // Mobile hamburger menu
+  var menuBtn = document.getElementById('menu-btn');
+  var mobileMenu = document.getElementById('mobile-menu');
+  var iconOpen = document.getElementById('icon-open');
+  var iconClose = document.getElementById('icon-close');
+  menuBtn.addEventListener('click', function() {
+    var isOpen = !mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden');
+    iconOpen.classList.toggle('hidden', !isOpen);
+    iconClose.classList.toggle('hidden', isOpen);
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mobileMenu.classList.add('hidden');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+
+  // Init Lucide icons
+  lucide.createIcons();
+</script>
+</body>
+</html>
